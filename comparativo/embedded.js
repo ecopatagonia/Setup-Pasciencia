@@ -48,6 +48,7 @@
     }
     try {
       settingFromAPI = true;
+      window.PuloComparisonStops?.setPayload(payload);
       originalSetData(rows);
       currentSource = 'live';
       const date = payload.geradoEm || null;
