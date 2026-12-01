@@ -1,5 +1,15 @@
 # O Pulo do Gatto — Documento Maestro
 
+## 2026-12-01 — Comparativo: combinações, período crítico e SL Limit
+
+- Incorpora os controles aprovados do mockup ao Comparativo existente: Op1, Op2, Op3, as três combinações de duas operações e Op1+Op2+Op3, preservando a numeração histórica.
+- SL Limit: corte de 450 a 550 pontos, exclusão de SL inicial **maior ou igual** ao corte nos dois métodos. Ativar, desativar e ajustar o corte ficam pendentes até clicar **Aplicar**; os demais filtros continuam automáticos e usam o último corte aplicado. Esse critério pertence ao Comparativo; o simulador SL Limit existente conserva sua regra própria.
+- Resultados: mesma carga principal da API, sem nova consulta à planilha e sem publicar os resultados do mockup. SL próprio do registro GIO da API tem prioridade; se ausente, usa o SL da coluna E consolidada na mesma carga somente quando ID, data, lado e resultado original coincidem. Sem conciliação exata, consulta os metadados GIOLVAN!E já publicados em `corte-sl/gio-stops.js`, com data explícita. SL desconhecido é mantido e informado. Não publica novos conjuntos de registros. A carga de 01/12/2026 forneceu 1.311 stops conciliados e 107 complementados, todos iguais ao mockup aprovado; um registro ficou sem SL confirmado.
+- Período crítico do Comparativo: maior episódio de drawdown entre Original e Protegido para a combinação, lado, unidade e custos selecionados, pesquisado antes do corte SL. Usa o mesmo intervalo de datas nos dois métodos e inclui pregões completos entre pico e recuperação ou fim disponível. Não altera a janela crítica fixa de outros módulos.
+- Histórico por ordem de operação respeita a combinação, o lado e o corte aplicado. Comparativo linha a linha conserva os controles próprios existentes. Tema, navegação autenticada, permissão Resultados e carregamento diferido preservados.
+- Validação: testes de integração e de limites/identidades/SL ausente; conferência com a carga real de 01/12/2026; teste visual do módulo integrado em iframe local com a mesma resposta da API. A navegação autenticada do painel é verificada pelos testes existentes; não se modifica a autenticação para testar.
+- Entrega em branch e PR próprios; reversão pelo commit de integração. Nenhum arquivo de QA ou resposta da API entra no repositório.
+
 ## 2026-11-16 — Meta diária
 
 - Menu principal: **Individuais → Meta diária → Pausas**, com acesso de Resultados.

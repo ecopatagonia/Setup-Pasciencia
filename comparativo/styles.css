@@ -6,3 +6,9 @@
 
 /* Contorno para auditorias neutras y totales resumidos de los mapas. */
 .heat>div.heat-equal{border:1px solid #fff;box-shadow:0 0 0 1px #fff}.heat-summary-wrap{margin:8px 0 22px}.heat-summary{line-height:1.8;padding:11px 13px;background:var(--panel2);border-left:3px solid var(--b);border-radius:5px;font-variant-numeric:tabular-nums}
+
+/* SL edits are staged; other filters retain automatic updates. */
+.sl-control{display:grid;gap:4px;border-left:1px solid var(--line);padding-left:16px;min-width:195px}.sl-enable{display:flex;align-items:center;gap:8px}.sl-enable input{width:18px;height:18px;accent-color:var(--b)}#slCut{width:195px;padding:0;accent-color:var(--b)}.sl-control small{color:var(--muted);font-size:12px}
+.sl-control small{font-size:14px;max-width:260px}#slApply:disabled{opacity:.5;cursor:default}#slApply:enabled{border-color:var(--b)}
+
+.toolbar [hidden]{display:none!important}.sl-control>label:not(.sl-enable){display:grid;gap:4px}.sl-control output{display:inline}.sl-control small{line-height:1.35}.sl-control>small:first-of-type{font-size:12px}.sl-enable{font-size:14px}.controlrow>.sl-control{align-self:start}
