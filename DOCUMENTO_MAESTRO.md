@@ -52,3 +52,10 @@
 - A API atual de GIO ainda não fornece SL: `corte-sl/gio-stops.js` contém somente metadados de stop, conferidos por ID, data, lado e resultados na preparação. Deve ser atualizado quando os stops de GIOLVAN forem corrigidos, até a API transmitir esse campo. Registros sem SL são mantidos e informados, sem imputação. Resultados novos do painel não são substituídos por snapshots.
 - Ganhos sacrificados, perdas evitadas, médias/medianas, efeito líquido, resultado, DD por operação ou pregão, profit factor, comparações por janela, busca parametrizável de cortes, curvas e exportação CSV. DD recalculado desde zero para cada janela.
 - Novo módulo em pasta própria `corte-sl/`; branch e PR dedicados. Sem alteração do motor de outros módulos.
+
+
+## 2026-12-02 — Escalada com dados vivos do painel
+
+- As telas Escalada GATTO e Escalada GIO passam a usar o payload carregado pelo painel. GATTO usa as operações atuais de `payload.operacoes`; GIO usa `comparativoGio`/`comparativoProtegido` normalizado por `EXECUTADO PROTEGENDO`.
+- Ambas as telas usam o mesmo critério de carga: aguardar o payload do painel, entregar ao iframe e iniciar a simulação ao recebê-lo. A cópia incorporada no HTML deixa de ser fonte ativa.
+- A seleção de setup permanece apenas na rota do iframe; não se altera o motor, as regras de escalado ou os cálculos.
