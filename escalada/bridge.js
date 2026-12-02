@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const routes = [
-    { page: 'escalada', dataset: 'GATTO', button: document.querySelector('[data-page="escalada"]'), frame: document.getElementById('escaladaFrame'), loading: document.getElementById('escaladaLoading'), payload: null, dataSent: false, pending: false },
-    { page: 'escaladaGio', dataset: 'GIO', button: document.querySelector('[data-page="escaladaGio"]'), frame: document.getElementById('escaladaGioFrame'), loading: document.getElementById('escaladaGioLoading'), payload: null, dataSent: false, pending: false },
-    { page: 'escaladaCompare', dataset: 'COMPARATIVO', label: 'comparación rápida', button: document.querySelector('[data-page="escaladaCompare"]'), frame: document.getElementById('escaladaCompareFrame'), loading: document.getElementById('escaladaCompareLoading'), payload: null, dataSent: false, pending: false }
+    { page: 'escalada', dataset: 'GATTO', button: document.querySelector('[data-page="escalada"]'), frame: document.getElementById('escaladaFrame'), loading: document.getElementById('escaladaLoading'), payload: null, dataSent: false, pending: false, pendingNavigation: null },
+    { page: 'escaladaGio', dataset: 'GIO', button: document.querySelector('[data-page="escaladaGio"]'), frame: document.getElementById('escaladaGioFrame'), loading: document.getElementById('escaladaGioLoading'), payload: null, dataSent: false, pending: false, pendingNavigation: null },
+    { page: 'escaladaCompare', dataset: 'COMPARATIVO', label: 'comparación rápida', button: document.querySelector('[data-page="escaladaCompare"]'), frame: document.getElementById('escaladaCompareFrame'), loading: document.getElementById('escaladaCompareLoading'), payload: null, dataSent: false, pending: false, pendingNavigation: null }
   ];
   const allowed = () => {
     const user = window.PuloAccess?.getUser();
@@ -58,6 +58,20 @@
   });
   window.addEventListener('message', event => {
     if (event.origin !== location.origin) return;
+    if (event.data?.type === 'pulo:escalada:quick-navigate') {
+      const source = routes.find(item => item.frame.contentWindow === event.source);
+      if (source?.dataset !== 'COMPARATIVO') return;
+      const target = routes.find(item => item.dataset === String(event.data.setup || '').toUpperCase());
+      const page = Number(event.data.page);
+      if (!target || ![1, 2].includes(page)) return;
+      target.pendingNavigation = page;
+      target.button.click();
+      if (target.dataSent) {
+        target.frame.contentWindow.postMessage({ type: 'pulo:escalada:navigate', page }, location.origin);
+        target.pendingNavigation = null;
+      }
+      return;
+    }
     const route = routes.find(item => item.frame.contentWindow === event.source) || routes.find(item => item.dataset === String(event.data?.setup || '').toUpperCase());
     if (!route) return;
     if (event.data?.type === 'pulo:escalada:ready' || event.data?.type === 'pulo:escalada:quick-ready') {
@@ -65,6 +79,10 @@
     } else if (event.data?.type === 'pulo:escalada:loaded' || event.data?.type === 'pulo:escalada:quick-loaded') {
       route.loading.hidden = true;
       route.loading.textContent = 'Cargando ' + (route.label || ('la base ' + route.dataset)) + ' para el laboratorio…';
+      if (route.pendingNavigation !== null) {
+        route.frame.contentWindow.postMessage({ type: 'pulo:escalada:navigate', page: route.pendingNavigation }, location.origin);
+        route.pendingNavigation = null;
+      }
     }
   });
   window.addEventListener('pulo:panel-data-ready', () => {
