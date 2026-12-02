@@ -47,7 +47,7 @@
   });
   window.addEventListener('message', event => {
     if (event.origin !== location.origin) return;
-    const route = routes.find(item => item.frame.contentWindow === event.source);
+    const route = routes.find(item => item.frame.contentWindow === event.source) || routes.find(item => item.dataset === String(event.data?.setup || '').toUpperCase());
     if (!route) return;
     if (event.data?.type === 'pulo:escalada:ready') {
       deliver(route);
