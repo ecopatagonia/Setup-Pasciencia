@@ -163,6 +163,10 @@ function render(){if(!S)return;$('nav').querySelectorAll('button').forEach((b,i)
  $('content').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>applyConfig(saved[+b.dataset.load].config));$('content').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{saved.splice(+b.dataset.remove,1);storeSaved();render()});if($('runTests'))$('runTests').onclick=()=>{sensitivity=variants().map(v=>{try{return {...v,result:simulate(selected,v.config,partialDate)}}catch(e){return {...v,error:e.message}}});render()};$('content').querySelectorAll('[data-variant]').forEach(b=>b.onclick=()=>{const cfg=sensitivity[+b.dataset.variant].config;applyConfig(cfg);navigate(0)});
 }
 window.addEventListener('message',event=>{
+ if(event.source!==window.parent||event.origin!==window.location.origin||event.data?.type!=='pulo:escalada:navigate')return;
+ const page=Number(event.data.page);if([1,2].includes(page))navigate(page);
+});
+window.addEventListener('message',event=>{
  if(event.source!==window.parent||event.origin!==window.location.origin||event.data?.type!=='pulo:escalada:data')return;
  const setup=String(event.data.dataset||'').toUpperCase();if(setup!==DATASET_MODE.toUpperCase())return;
  const incoming=event.data.payload;
