@@ -32,14 +32,11 @@
   window.addEventListener('message', event => {
     if (event.origin !== location.origin) return;
     const route = routes.find(item => item.frame.contentWindow === event.source);
-    if (!route) return;
+    if (!route || route.dataset !== 'gio') return;
     if (event.data?.type === 'pulo:escalada:ready') {
-      const source = window.PuloEscaladaData;
-      const payload = {
-        gatto: source?.getGattoData?.() || { generatedAt: '', operations: [] },
-        gio: source?.getGioData?.() || { generatedAt: '', operations: [] }
-      };
-      route.frame.contentWindow.postMessage({ type: 'pulo:escalada:datasets', payload }, event.origin);
+      const payload = window.PuloEscaladaData?.getGioData?.();
+      if (!payload?.operations?.length) return;
+      route.frame.contentWindow.postMessage({ type: 'pulo:escalada:gio-data', payload }, event.origin);
     } else if (event.data?.type === 'pulo:escalada:loaded') {
       route.loading.hidden = true;
     }
