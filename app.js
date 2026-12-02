@@ -17,10 +17,7 @@ function openPausePage(page) {
 
 const API_URL = 'https://script.google.com/macros/s/AKfycby1rs6UObGzUGgp2I-vLt4W48V1tu2Jk8MIB066GdBynFTKjJXgBZHl8uptw3Gx_jLd/exec';
 const state = { all: [], filtered: [], gattoAll: [], gioAll: [], dataUpdatedAt: '', dataset: 'gatto', activePage: 'resultados', period: 'custom', selectedYear: null, customFrom: '', customTo: '', mode: 'operations', stats: null, resultFilter: 'all', selectedLine: 1 };
-window.PuloEscaladaData = {
-  getGattoData: () => ({ generatedAt: state.dataUpdatedAt, operations: state.gattoAll.map(({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, tamanhoStop, candleEntrada, candleSaida }) => ({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, tamanhoStop, candleEntrada, candleSaida })) }),
-  getGioData: () => ({ generatedAt: state.dataUpdatedAt, operations: state.gioAll.map(({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, tamanhoStop, candleEntrada, candleSaida }) => ({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, tamanhoStop, candleEntrada, candleSaida })) })
-};
+window.PuloEscaladaData = { getGioData: () => ({ generatedAt: state.dataUpdatedAt, operations: state.gioAll.map(({ id, dataHoraIso, lado, financeiro, pontos, resultado, order }) => ({ id, dataHoraIso, lado, financeiro, pontos, resultado, order })) }) };
 const MODE_PAGES = new Set(['resultados', 'pontos', 'operacoes', 'drawdowns']);
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const money0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
