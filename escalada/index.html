@@ -176,7 +176,7 @@ window.addEventListener('message',event=>{
  document.querySelector('aside footer').innerHTML='Base '+setup+' · '+num(DATA.operacoes.length)+' operações<br>'+ (setup==='GIO'?'EXECUTADO PROTEGENDO':'Dados vivos do painel')+'<br>Regras V2 · três etapas';
  document.querySelector('.eyebrow').textContent='Laboratório de capital / '+setup+' · v2.2';
  document.querySelector('.top h1').textContent='Escalada '+setup;
- document.querySelector('.top .subtitle').textContent='Mesmo motor de escalado para GATTO y GIO, com los datos actuales del panel.';
+ document.querySelector('#subtitle').textContent='Mesmo motor de escalado para GATTO y GIO, com los datos actuales del panel.';
  const rendered=run(true);window.parent.postMessage({type:'pulo:escalada:loaded',operations:operations.length,setup,rendered},event.origin);
 });
 document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');$('tooltip').hidden=!t;if(t){$('tooltip').textContent=t.dataset.tip;$('tooltip').style.left=Math.max(5,Math.min(e.clientX+15,window.innerWidth-320))+'px';$('tooltip').style.top=Math.max(5,Math.min(e.clientY+15,window.innerHeight-150))+'px'}});document.addEventListener('scroll',()=>$('tooltip').hidden=true,true);
