@@ -59,3 +59,10 @@
 - As telas Escalada GATTO e Escalada GIO passam a usar o payload carregado pelo painel. GATTO usa as operações atuais de `payload.operacoes`; GIO usa `comparativoGio`/`comparativoProtegido` normalizado por `EXECUTADO PROTEGENDO`.
 - Ambas as telas usam o mesmo critério de carga: aguardar o payload do painel, entregar ao iframe e iniciar a simulação ao recebê-lo. A cópia incorporada no HTML deixa de ser fonte ativa.
 - A seleção de setup permanece apenas na rota do iframe; não se altera o motor, as regras de escalado ou os cálculos.
+
+
+## 2026-12-02 — Inicialización de Escalada con datos vivos
+
+- La primera corrida automática al recibir los datos del panel no depende de la validación interactiva del formulario; las ejecuciones manuales mantienen la validación.
+- Las señales de carga del iframe identifican también el setup, para que el panel cierre el estado de carga aunque el navegador no relacione el mensaje con la ventana de forma directa.
+- La página muestra el error de inicialización si la simulación no puede iniciarse, en lugar de dejar la vista vacía.
