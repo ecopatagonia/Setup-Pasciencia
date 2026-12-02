@@ -18,8 +18,8 @@ function openPausePage(page) {
 const API_URL = 'https://script.google.com/macros/s/AKfycby1rs6UObGzUGgp2I-vLt4W48V1tu2Jk8MIB066GdBynFTKjJXgBZHl8uptw3Gx_jLd/exec';
 const state = { all: [], filtered: [], gattoAll: [], gioAll: [], dataUpdatedAt: '', dataset: 'gatto', activePage: 'resultados', period: 'custom', selectedYear: null, customFrom: '', customTo: '', mode: 'operations', stats: null, resultFilter: 'all', selectedLine: 1 };
 window.PuloEscaladaData = {
-  getGattoData: () => ({ generatedAt: state.dataUpdatedAt, operations: state.gattoAll.map(({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, candleEntrada, candleSaida }) => ({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, candleEntrada, candleSaida })) }),
-  getGioData: () => ({ generatedAt: state.dataUpdatedAt, operations: state.gioAll.map(({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, candleEntrada, candleSaida }) => ({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, candleEntrada, candleSaida })) })
+  getGattoData: () => ({ generatedAt: state.dataUpdatedAt, operations: state.gattoAll.map(({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, candleEntrada, tamanhoStop, candleSaida }) => ({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, candleEntrada, tamanhoStop, candleSaida })) }),
+  getGioData: () => ({ generatedAt: state.dataUpdatedAt, operations: state.gioAll.map(({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, candleEntrada, tamanhoStop, candleSaida }) => ({ id, dataHoraIso, lado, financeiro, pontos, resultado, order, candleEntrada, tamanhoStop, candleSaida })) })
 };
 const MODE_PAGES = new Set(['resultados', 'pontos', 'operacoes', 'drawdowns']);
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -133,7 +133,7 @@ function updateDatasetContext() {
     context.textContent = state.dataset === 'gio'
       ? 'Base GIO · EXECUTADO PROTEGENDO × R$ 0,20/pt'
       : 'Base de resultados: GATTO';
-    context.hidden = (state.activePage === 'comparativo' || PAUSE_PAGES.has(state.activePage)) || state.activePage === 'escalada' || state.activePage === 'escaladaGio';
+    context.hidden = (state.activePage === 'comparativo' || PAUSE_PAGES.has(state.activePage)) || state.activePage === 'escalada' || state.activePage === 'escaladaGio' || state.activePage === 'escaladaCompare';
   }
   document.querySelectorAll('#lineDatasetSelector button').forEach(button => {
     const active = button.dataset.dataset === state.dataset;
@@ -1117,7 +1117,7 @@ function formatIntegerInput(event) {
 function syncModeVisibility(pageName) {
   const toolbar = document.querySelector('.analysis-toolbar');
   toolbar.classList.toggle('no-mode', !MODE_PAGES.has(pageName));
-  document.body.classList.toggle('comparison-active', (pageName === 'comparativo' || PAUSE_PAGES.has(pageName)) || pageName === 'escalada' || pageName === 'escaladaGio');
+  document.body.classList.toggle('comparison-active', (pageName === 'comparativo' || PAUSE_PAGES.has(pageName)) || pageName === 'escalada' || pageName === 'escaladaGio' || pageName === 'escaladaCompare');
 }
 
 function updatePatrimony() {
