@@ -1,0 +1,10 @@
+/* Pure data adapter: no requests, no embedded trade results. */
+(function(root){
+ 'use strict';
+ const number=v=>{if(v===null||v===undefined||String(v).trim()==='')return null;const raw=String(v).trim().replace(/\s/g,'');const n=Number(raw.includes(',')?raw.replace(/\./g,'').replace(',','.'):raw);return Number.isFinite(n)?n:null};
+ const stop=v=>{const n=number(v);return n>0?n:null};
+ function normalize(rows,base,metadata){const seen=new Set();return (Array.isArray(rows)?rows:[]).flatMap(r=>{const id=String(r.id||''),m=id.match(/^OP_(\d{2})-(\d{2})-(\d{4})__([123])$/);if(!m)return [];if(seen.has(id))throw Error('ID duplicado en '+base.toUpperCase()+': '+id);seen.add(id);const date=`${m[3]}-${m[2]}-${m[1]}`,side=String(r.lado||'').toUpperCase(),v=number(r.pontos);if(String(r.dataHoraIso||'').slice(0,10)!==date||!['COMPRA','VENDA'].includes(side)||v===null)return [];const candidate=base==='gio'?metadata?.ops?.[id]:null,meta=candidate&&candidate[0]===date&&candidate[1]===side?candidate:null;const entry=number(r.candleEntrada)??number(meta?.[2]),sl=stop(r.tamanhoStop??r.tamanho_stop??r.TAMANHO_STOP)??stop(meta?.[3]);return [{id,date,op:Number(m[4]),side,entry,sl,v}]}).sort((a,b)=>a.date.localeCompare(b.date)||a.op-b.op)}
+ function fromDashboard(payload,metadata){const gio=normalize(payload?.gio,'gio',metadata),gatto=normalize(payload?.gatto,'gatto',metadata);const candidates=new Map(),key=r=>r.entry!==null?`${r.date}|${r.entry}|${r.side}`:null;for(const r of gio){const k=key(r);if(k)candidates.set(k,candidates.has(k)?null:r)}const mapped=gatto.map(r=>({...r,ref:candidates.get(key(r))?.v??null})),self=gio.map(r=>({...r,ref:r.v}));const dates=[...mapped,...self].map(r=>r.date).sort();return {gatto:mapped,gio:self,first:dates[0]||'',last:dates.at(-1)||'',read:String(payload?.read||''),metadataThrough:metadata?.through||''}}
+ const api={number,normalize,fromDashboard};
+ root.TakeProfitData=api;if(typeof module!=='undefined')module.exports=api;
+})(typeof window!=='undefined'?window:globalThis);

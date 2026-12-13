@@ -1,5 +1,15 @@
 # O Pulo do Gatto — Documento Maestro
 
+## 2026-12-13 — Take Profit
+
+- Novo menu principal **Take Profit**, imediatamente abaixo de Comparativo e antes de Drawdowns, com ícone próprio e permissão Resultados. Carregamento diferido pelo fluxo existente (`data-pause-src`), com atualização na mesma carga do painel (`PuloPauseData` / `pulo:pause-data`). Sem consulta adicional à API ou resultados fixos do mockup.
+- Simulador aprovado: GATTO/GIO; takes 500, 750, 1.000, 1.250 e 1.500; Op1+Op2 ou Op1+Op2+Op3; histórico total, ano, período crítico desde 10/09/2026 e datas personalizadas. Exclui opcionalmente SL inicial **igual a 550**, em ambas as curvas; não é filtro do resultado final nem SL >=550. SL desconhecido é conservado e informado.
+- Ativação por resultado GIO: se o fechamento GIO é T−250 ou >=T, atribui T à operação do setup escolhido. Demais resultados permanecem próprios; em GATTO isso pode transformar losses em gains. Não muda os stops anteriores ao take, não reconstrói o caminho intratrade e não gera novas entradas por antecipar a saída.
+- Identidade entre setups: data + candle de entrada + lado; referência ausente ou ambígua conserva o resultado GATTO e aparece na cobertura. API tem prioridade. `take-profit/metadata.js` contém apenas identidade/candle/SL GIOLVAN A/B/D/E/P, sem resultados; suplemento validado por ID, data e lado, com cobertura até 11/12/2026 visível na tela. Não há alteração no normalizador dos demais módulos. Cobertura GIO anterior a 2026 continua parcial.
+- Lucro, win rate, DD máximo por fechamento e duas curvas; zoom no episódio de maior DD da curva atual ou da simulada, do pico à recuperação/fim, com ambas reiniciadas no mesmo ponto. Posições e DD por série são recalculados em cada janela; lucro e DD nas tarjetas exibem pontos e R$ simultaneamente (1 contrato, 0,20 R$/ponto, sem custos). Exportação de operações modificadas. Tema escuro acompanha o site; claro conserva o layout aprovado.
+- Validação: 26 testes automatizados de integração/regressão, incluindo atualização, permissão, temas, identidade, zeros/ausentes/duplicados e fronteiras do take; 240 cenários da carga real verificados independentemente em Python. Carga de 12/12/2026: 2.036 GATTO e 892 GIO válidas até 11/12/2026; 2026 coincide integralmente com o mockup até 10/12. Esses números são evidência de QA, não dados incorporados no módulo. Revisão visual em navegador não concluída neste ambiente.
+- Branch e PR próprios. Reversão pelo commit da integração, sem mudar os motores dos módulos existentes.
+
 ## 2026-12-01 — Comparativo: combinações, período crítico e SL Limit
 
 - Incorpora os controles aprovados do mockup ao Comparativo existente: Op1, Op2, Op3, as três combinações de duas operações e Op1+Op2+Op3, preservando a numeração histórica.
